@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>神秘星空占卜</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>✨ 神秘星空占卜 ✨</h1>
+            <p>閉上雙眼，在心中默念你關心的事情，然後點擊下方水晶球開啟你的專屬運勢...</p>
+        </header>
+
+        <main>
+            <!-- 首頁開始區塊 -->
+            <div id="start-section" class="active">
+                <button id="draw-btn" class="mystic-btn">
+                    <span class="btn-icon">🔮</span>
+                    <span class="btn-text">開始占卜</span>
+                </button>
+            </div>
+
+            <!-- 載入動畫區塊 -->
+            <div id="loading-section" class="hidden">
+                <div class="crystal-ball"></div>
+                <p class="loading-text">星象讀取中，請稍候...</p>
+            </div>
+
+            <!-- 結果顯示區塊 -->
+            <div id="result-section" class="hidden">
+                <h2 id="result-type">大吉</h2>
+                
+                <div class="result-cards">
+                    <div class="card">
+                        <h3>💼 工作</h3>
+                        <p id="result-work">工作的內容...</p>
+                    </div>
+                    <div class="card">
+                        <h3>📚 學業</h3>
+                        <p id="result-study">學業的內容...</p>
+                    </div>
+                    <div class="card">
+                        <h3>❤️ 愛情</h3>
+                        <p id="result-love">愛情的內容...</p>
+                    </div>
+                    <div class="card">
+                        <h3>💰 金錢</h3>
+                        <p id="result-money">金錢的內容...</p>
+                    </div>
+                </div>
+
+                <div class="closing-remark">
+                    <p id="result-closing">結語...</p>
+                </div>
+
+                <button id="reset-btn" class="mystic-btn secondary">
+                    <span class="btn-icon">✨</span>
+                    <span class="btn-text">再占卜一次</span>
+                </button>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

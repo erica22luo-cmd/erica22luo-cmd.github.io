@@ -1,0 +1,271 @@
+/* CSS 變數設定，方便統一管理顏色 */
+:root {
+    --bg-color: #0f172a;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent-color: #8b5cf6;
+    --accent-hover: #7c3aed;
+    --card-bg: rgba(30, 41, 59, 0.7);
+    --card-border: rgba(139, 92, 246, 0.3);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* 營造神秘風格的背景光暈 */
+    background-image: 
+        radial-gradient(circle at 15% 50%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.1) 0%, transparent 50%);
+    padding: 20px;
+}
+
+.container {
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+}
+
+header {
+    margin-bottom: 2rem;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.8rem;
+    /* 文字漸層特效 */
+    background: linear-gradient(to right, #c084fc, #38bdf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 20px rgba(192, 132, 252, 0.3);
+}
+
+header p {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+main {
+    position: relative;
+    min-height: 300px;
+}
+
+/* 控制顯示隱藏的類別 */
+.hidden {
+    display: none !important;
+}
+
+.active {
+    display: block;
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* 主要按鈕樣式 */
+.mystic-btn {
+    background: linear-gradient(135deg, var(--accent-color), #3b82f6);
+    color: white;
+    border: none;
+    padding: 1rem 2.5rem;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    position: relative;
+    overflow: hidden;
+    margin-top: 1rem;
+}
+
+/* 按鈕懸浮效果 */
+.mystic-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 300%;
+    height: 300%;
+    background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 60%);
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.5s ease;
+}
+
+.mystic-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(139, 92, 246, 0.6);
+}
+
+.mystic-btn:hover::before {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.mystic-btn:active {
+    transform: translateY(1px);
+}
+
+/* 次要按鈕樣式 (重新占卜) */
+.mystic-btn.secondary {
+    background: transparent;
+    border: 2px solid var(--accent-color);
+    box-shadow: none;
+    margin-top: 1.5rem;
+}
+
+.mystic-btn.secondary:hover {
+    background: rgba(139, 92, 246, 0.1);
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.3);
+}
+
+/* 載入動畫 (純 CSS 水晶球) */
+#loading-section {
+    padding: 3rem 0;
+}
+
+.crystal-ball {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    /* 水晶球的漸層與反光效果 */
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.8), rgba(139, 92, 246, 0.5), rgba(0,0,0,0.8));
+    margin: 0 auto 1.5rem;
+    position: relative;
+    box-shadow: 
+        0 0 20px rgba(139, 92, 246, 0.6),
+        inset 0 0 20px rgba(255,255,255,0.5);
+    animation: float 3s ease-in-out infinite, glow 2s ease-in-out infinite alternate;
+}
+
+/* 水晶球下的陰影 */
+.crystal-ball::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 10px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 50%;
+    filter: blur(4px);
+    animation: shadow 3s ease-in-out infinite;
+}
+
+.loading-text {
+    color: var(--text-secondary);
+    animation: pulse 1.5s infinite alternate;
+}
+
+/* 結果區塊樣式 */
+#result-type {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    color: #fcd34d;
+    text-shadow: 0 0 10px rgba(252, 211, 77, 0.5);
+}
+
+.result-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 15px;
+    padding: 1.5rem;
+    text-align: left;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(139, 92, 246, 0.2);
+    border-color: rgba(139, 92, 246, 0.6);
+}
+
+.card h3 {
+    margin-bottom: 0.8rem;
+    font-size: 1.2rem;
+    color: #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.card p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+.closing-remark {
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.1);
+    padding: 1.2rem;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+    border-left: 4px solid #38bdf8;
+}
+
+/* 動畫設定 */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes shadow {
+    0% { transform: translateX(-50%) scale(1); opacity: 0.5; }
+    50% { transform: translateX(-50%) scale(0.8); opacity: 0.2; }
+    100% { transform: translateX(-50%) scale(1); opacity: 0.5; }
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 10px rgba(139, 92, 246, 0.4), inset 0 0 10px rgba(255,255,255,0.3); }
+    to { box-shadow: 0 0 30px rgba(139, 92, 246, 0.8), inset 0 0 20px rgba(255,255,255,0.6); }
+}
+
+@keyframes pulse {
+    from { opacity: 0.5; }
+    to { opacity: 1; }
+}
+
+/* 手機版響應式調整 */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 2rem;
+    }
+    
+    .result-cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .mystic-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
